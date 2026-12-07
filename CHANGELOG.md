@@ -2,6 +2,11 @@
 
 All notable changes to vCleanup. Newest first.
 
+## 1.0.5 - 2026-12-07
+### New
+- Daily update task: with silent install on, the "vCleanup Update" task installs new versions once a day (about 13:00) even when vCleanup is not running - runs later if the PC was off, only on AC power and with a network connection
+- The task is created and removed with the silent-install switch, and removed when vCleanup is uninstalled
+
 ## 1.0.4 - 2026-12-07
 ### New
 - Silent auto-install (Settings > Updates): updates are downloaded and verified in the background, then installed while vCleanup runs in the tray or when you close it - never during a scan or clean

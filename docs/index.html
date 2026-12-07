@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vCleanup User Guide</title><meta name="description" content="vCleanup 1.0.4 User Guide - smart, safe PC cleaner for Windows by Vairamuthu">
+<title>vCleanup User Guide</title><meta name="description" content="vCleanup 1.0.5 User Guide - smart, safe PC cleaner for Windows by Vairamuthu">
 <link rel="icon" href="images/vCleanup_256.png"><style>
 :root{--bg:#f4f6f8;--card:#fff;--fg:#1b2430;--muted:#5d6b7a;--border:#e2e7ec;--accent:#0f9d8a;--accent-soft:#e3f5f2;--warn:#b7791f;--warn-soft:#fdf3dd;--danger:#c53030;--danger-soft:#fde8e8;--code:#eef2f5}
 @media screen and (prefers-color-scheme:dark){:root{--bg:#13181e;--card:#1b222b;--fg:#e6ebf0;--muted:#9aa7b4;--border:#2a333e;--accent:#2dd4bf;--accent-soft:#183a37;--warn:#f6c453;--warn-soft:#3a3020;--danger:#f87171;--danger-soft:#3b2224;--code:#242d38}}
@@ -40,7 +40,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:0 0 40px}
 </style></head>
 <body>
 <header><div class="in"><img src="images/vCleanup_256.png" alt=""><div>
-<h1>vCleanup User Guide</h1><p>Version 1.0.4 &middot; Smart, safe PC cleaner for Windows 10 / 11 &middot; Developed by Vairamuthu</p>
+<h1>vCleanup User Guide</h1><p>Version 1.0.5 &middot; Smart, safe PC cleaner for Windows 10 / 11 &middot; Developed by Vairamuthu</p>
 <p class="links screen-only"><a href="vCleanup-User-Guide.pdf">PDF version</a><a href="https://github.com/kpvairam/vCleanup/releases/latest">Download</a><a href="#versions">Version history</a></p>
 </div></div></header>
 <div class="wrap"><nav><b>Contents</b><a href="#start">1. Getting started</a>
@@ -89,7 +89,7 @@ controls startup apps, uninstalls programs with their leftovers, finds large and
 Every change is shown to you first, and almost everything can be undone.</p>
 <h3>Install</h3>
 <ol>
-<li>Run <code>vCleanup-Setup-1.0.4.exe</code> and accept the Windows administrator (UAC) prompt.</li>
+<li>Run <code>vCleanup-Setup-1.0.5.exe</code> and accept the Windows administrator (UAC) prompt.</li>
 <li>Choose whether you want a desktop shortcut, then click <b>Install</b>. vCleanup is installed for all users in <code>C:\Program Files\vCleanup</code>.</li>
 <li>vCleanup opens at the end of setup. Later, open it from the Start menu or the desktop shortcut.</li>
 </ol>
@@ -294,9 +294,16 @@ vCleanup checks for updates while it is open or in the tray (every few hours, at
 <ul>
 <li>if vCleanup is in the tray (window hidden), it installs at once and comes back in the tray, with a <b>vCleanup updated</b> message;</li>
 <li>if the window is open, the banner says the update is ready. It installs when you close vCleanup, or click <b>Restart now</b>;</li>
+<li>if vCleanup is not running at all, the daily <code>vCleanup Update</code> task installs it (see below);</li>
 <li>it never installs while a scan or clean is running.</li>
 </ul>
-<p class="note">vCleanup can only update itself while it is running. Turn on <b>Start vCleanup when I sign in</b> and the tray icon in Settings so updates arrive by themselves.</p>
+<h3>Daily update task</h3>
+<p>When silent install is on, vCleanup also creates the Windows Task Scheduler task <code>vCleanup Update</code>. Once a day, at about 13:00,
+it starts vCleanup without a window. If vCleanup is not already running and a newer signed version exists, it downloads it, verifies it and installs it
+silently. If the PC was off at that time, the task runs as soon as possible afterwards. It runs only on AC power and with a network connection,
+and stops after at most 30 minutes. There is no background service and no open network port.</p>
+<p>Turning silent install off removes the task, and uninstalling vCleanup removes it too. Each run is written to <code>update.log</code> in the data folder.</p>
+
 </section>
 
 <section id="whatsnew">
@@ -357,7 +364,12 @@ so your history and registry backups remain available; delete it by hand if you 
 <section id="versions">
 <h2>20. Version history</h2>
 <p>All releases are also on <a href="https://github.com/kpvairam/vCleanup/releases">GitHub</a>.</p>
-<div class="release"><h3 id="v1.0.4">Version 1.0.4 <span class="badge">this version</span><span class="date">2026-12-07</span></h3>
+<div class="release"><h3 id="v1.0.5">Version 1.0.5 <span class="badge">this version</span><span class="date">2026-12-07</span></h3>
+<h4 class="sec-new">New</h4><ul>
+<li>Daily update task: with silent install on, the &quot;vCleanup Update&quot; task installs new versions once a day (about 13:00) even when vCleanup is not running - runs later if the PC was off, only on AC power and with a network connection</li>
+<li>The task is created and removed with the silent-install switch, and removed when vCleanup is uninstalled</li>
+</ul></div>
+<div class="release"><h3 id="v1.0.4">Version 1.0.4<span class="date">2026-12-07</span></h3>
 <h4 class="sec-new">New</h4><ul>
 <li>Silent auto-install (Settings &gt; Updates): updates are downloaded and verified in the background, then installed while vCleanup runs in the tray or when you close it - never during a scan or clean</li>
 <li>A &quot;vCleanup updated&quot; tray message after a background update; the update check also runs while vCleanup is in the tray</li>
@@ -406,5 +418,5 @@ so your history and registry backups remain available; delete it by hand if you 
 </ul></div>
 </section>
 </main></div>
-<footer>vCleanup 1.0.4 &middot; Copyright &copy; 2026 Vairamuthu &middot; vApps series &middot; <a href="https://github.com/kpvairam/vCleanup">github.com/kpvairam/vCleanup</a></footer>
+<footer>vCleanup 1.0.5 &middot; Copyright &copy; 2026 Vairamuthu &middot; vApps series &middot; <a href="https://github.com/kpvairam/vCleanup">github.com/kpvairam/vCleanup</a></footer>
 </body></html>

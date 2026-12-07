@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vCleanup User Guide</title><meta name="description" content="vCleanup 1.0.3 User Guide - smart, safe PC cleaner for Windows by Vairamuthu">
+<link rel="icon" href="images/vCleanup_256.png"><style>
+:root{--bg:#f4f6f8;--card:#fff;--fg:#1b2430;--muted:#5d6b7a;--border:#e2e7ec;--accent:#0f9d8a;--accent-soft:#e3f5f2;--warn:#b7791f;--warn-soft:#fdf3dd;--danger:#c53030;--danger-soft:#fde8e8;--code:#eef2f5}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#13181e;--card:#1b222b;--fg:#e6ebf0;--muted:#9aa7b4;--border:#2a333e;--accent:#2dd4bf;--accent-soft:#183a37;--warn:#f6c453;--warn-soft:#3a3020;--danger:#f87171;--danger-soft:#3b2224;--code:#242d38}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15.5px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--accent)}code,kbd{font-family:Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 6px;border-radius:5px}
+kbd{border:1px solid var(--border);border-bottom-width:2px}
+header{background:linear-gradient(120deg,#0f9d8a,#16a34a);color:#fff;padding:42px 24px 38px}
+header .in{max-width:1180px;margin:auto;display:flex;gap:24px;align-items:center}
+header img{width:84px;height:84px}header h1{margin:0;font:600 34px "Segoe UI Variable Display","Segoe UI",sans-serif}
+header p{margin:4px 0 0;opacity:.92}header .links a{color:#fff;margin-right:18px;font-weight:600}
+.wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:250px 1fr;gap:32px;padding:28px 24px 60px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 10px}
+nav b{display:block;padding:2px 10px 8px;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+nav a{display:block;padding:5px 10px;border-radius:7px;color:var(--fg);text-decoration:none;font-size:14px}nav a:hover{background:var(--accent-soft)}
+main section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px 30px 22px;margin-bottom:22px}
+h2{font:600 24px "Segoe UI Variable Display","Segoe UI",sans-serif;margin:22px 0 10px}h3{font-size:17.5px;margin:22px 0 6px}
+figure{margin:18px 0 20px}figure img{width:100%;border-radius:10px;border:1px solid var(--border);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+figcaption{color:var(--muted);font-size:13.5px;margin-top:6px;text-align:center}
+.note{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:0 10px;border-radius:10px;font-size:12.5px;font-weight:600}
+.safe{background:var(--accent-soft);color:var(--accent)}.review{background:var(--warn-soft);color:var(--warn)}.caution{background:var(--danger-soft);color:var(--danger)}
+dt{font-weight:600;margin-top:14px}dd{margin:4px 0 0 0;color:var(--fg)}
+.release{border:1px solid var(--border);border-radius:10px;padding:2px 18px 10px;margin:14px 0}
+.release h3{display:flex;align-items:center;gap:10px}.release .date{margin-left:auto;color:var(--muted);font-weight:400;font-size:14px}
+.badge{background:var(--accent);color:#fff;font-size:12px;padding:1px 9px;border-radius:9px;font-weight:600}
+h4{margin:10px 0 0;font-size:14.5px}h4.sec-new{color:var(--accent)}h4.sec-fixed{color:var(--warn)}h4.sec-improved{color:var(--accent)}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:0 0 40px}
+.print-only{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:11pt}header{padding:24px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{display:block;padding:0}nav,.screen-only{display:none}main section{border:0;padding:0;margin:0 0 6mm;break-before:page}main section#start{break-before:auto}
+ figure{break-inside:avoid}figure img{box-shadow:none}.release{break-inside:avoid}a{color:inherit;text-decoration:none}
+ .print-only{display:block}.ptoc a{display:block;padding:3px 0;font-size:12pt}main section.ptoc{break-before:auto}main section#start{break-before:page}
+ .pill,.badge,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<header><div class="in"><img src="images/vCleanup_256.png" alt=""><div>
+<h1>vCleanup User Guide</h1><p>Version 1.0.3 &middot; Smart, safe PC cleaner for Windows 10 / 11 &middot; Developed by Vairamuthu</p>
+<p class="links screen-only"><a href="vCleanup-User-Guide.pdf">PDF version</a><a href="https://github.com/kpvairam/vCleanup/releases/latest">Download</a><a href="#versions">Version history</a></p>
+</div></div></header>
+<div class="wrap"><nav><b>Contents</b><a href="#start">1. Getting started</a>
+<a href="#dash">2. Dashboard and Smart Scan</a>
+<a href="#junk">3. Junk Cleaner</a>
+<a href="#privacy">4. Privacy</a>
+<a href="#startup">5. Startup Apps</a>
+<a href="#uninstall">6. Uninstaller</a>
+<a href="#large">7. Large Files</a>
+<a href="#dups">8. Duplicates</a>
+<a href="#registry">9. Registry</a>
+<a href="#disk">10. Disk Health</a>
+<a href="#schedule">11. Auto Clean</a>
+<a href="#history">12. History &amp; Undo</a>
+<a href="#settings">13. Settings</a>
+<a href="#tray">14. Tray icon</a>
+<a href="#about">15. About and updates</a>
+<a href="#whatsnew">16. What&#x27;s New</a>
+<a href="#safety">17. How vCleanup keeps you safe</a>
+<a href="#faq">18. FAQ and troubleshooting</a>
+<a href="#remove">19. Uninstalling vCleanup</a>
+<a href="#versions">20. Version history</a></nav><main><section class="print-only ptoc"><h2>Contents</h2><a href="#start">1. Getting started</a>
+<a href="#dash">2. Dashboard and Smart Scan</a>
+<a href="#junk">3. Junk Cleaner</a>
+<a href="#privacy">4. Privacy</a>
+<a href="#startup">5. Startup Apps</a>
+<a href="#uninstall">6. Uninstaller</a>
+<a href="#large">7. Large Files</a>
+<a href="#dups">8. Duplicates</a>
+<a href="#registry">9. Registry</a>
+<a href="#disk">10. Disk Health</a>
+<a href="#schedule">11. Auto Clean</a>
+<a href="#history">12. History &amp; Undo</a>
+<a href="#settings">13. Settings</a>
+<a href="#tray">14. Tray icon</a>
+<a href="#about">15. About and updates</a>
+<a href="#whatsnew">16. What&#x27;s New</a>
+<a href="#safety">17. How vCleanup keeps you safe</a>
+<a href="#faq">18. FAQ and troubleshooting</a>
+<a href="#remove">19. Uninstalling vCleanup</a>
+<a href="#versions">20. Version history</a></section>
+<section id="start">
+<h2>1. Getting started</h2>
+<p>vCleanup is a PC cleaner for Windows 10 and 11 (64-bit) from the <b>vApps</b> series by Vairamuthu. It frees disk space, removes privacy traces,
+controls startup apps, uninstalls programs with their leftovers, finds large and duplicate files, checks disk health and can clean on a schedule.
+Every change is shown to you first, and almost everything can be undone.</p>
+<h3>Install</h3>
+<ol>
+<li>Run <code>vCleanup-Setup-1.0.3.exe</code> and accept the Windows administrator (UAC) prompt.</li>
+<li>Choose whether you want a desktop shortcut, then click <b>Install</b>. vCleanup is installed for all users in <code>C:\Program Files\vCleanup</code>.</li>
+<li>vCleanup opens at the end of setup. Later, open it from the Start menu or the desktop shortcut.</li>
+</ol>
+<p class="note">vCleanup always runs as administrator. It needs that to clean Windows temp folders, the Windows Update cache, crash dumps and
+other system locations. The bottom of the sidebar shows <b>Administrator</b> when it has these rights.</p>
+<h3>The window</h3>
+<p>The sidebar on the left lists every tool. Click a name to open it. The status line at the bottom of each page tells you what vCleanup is doing.
+Press <kbd>F1</kbd> on any page, or click <b>User Guide (F1)</b>, to open this guide at the section for that page.</p>
+<h3>Light and dark theme</h3>
+<p>vCleanup follows the Windows light or dark setting by default. You can pick Light or Dark, and an accent colour, in <a href="#settings">Settings</a>.</p>
+<h3>Typical workflow</h3>
+<ol>
+<li><b>Analyze</b>: vCleanup scans and shows what it found. Nothing is deleted.</li>
+<li><b>Review</b>: tick or untick categories, open one to see each file, untick single files.</li>
+<li><b>Clean</b>: confirm the summary. Caches are deleted; personal items go to the Recycle Bin; registry changes are backed up.</li>
+<li><b>Undo</b> if needed in <a href="#history">History &amp; Undo</a>.</li>
+</ol>
+</section>
+
+<section id="dash">
+<h2>2. Dashboard and Smart Scan</h2>
+<figure><picture><source srcset="images/dark-dash.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-dash.png" alt="Dashboard: system drive usage, last clean and shortcuts to every tool"></picture><figcaption>Dashboard: system drive usage, last clean and shortcuts to every tool</figcaption></figure>
+<p>The Dashboard shows how full the system drive is, when you last cleaned and how much was freed, how many startup apps are enabled,
+how many programs are installed, the health of your disks and the total vCleanup has cleaned so far.</p>
+<p><b>Smart Scan</b> opens the Junk Cleaner and analyses the <i>Safe</i> categories. It never deletes anything by itself; you review and confirm first.
+The tiles below are shortcuts to the other tools.</p>
+</section>
+
+<section id="junk">
+<h2>3. Junk Cleaner</h2>
+<figure><picture><source srcset="images/dark-junk.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-junk.png" alt="Junk Cleaner after Analyze: categories on the left, the files of the selected category on the right"></picture><figcaption>Junk Cleaner after Analyze: categories on the left, the files of the selected category on the right</figcaption></figure>
+<p>The Junk Cleaner removes files that Windows and your apps can rebuild: temp files, thumbnail cache, crash dumps, Windows Update downloads,
+Delivery Optimization cache, browser caches (Chrome, Edge, Firefox, Brave, Vivaldi, Opera, Arc), developer caches (npm, pip, NuGet, VS Code and more)
+and app caches (Discord, Spotify, Teams and others). Only categories that exist on your PC are listed.</p>
+<h3>How to clean</h3>
+<ol>
+<li>Click <b>Analyze</b>. Each category shows its size and number of files.</li>
+<li>Click a category to see its description, what happens after cleaning, and the list of files. Untick any file you want to keep.</li>
+<li>Tick the categories you want (<b>Select all</b>, <b>Select none</b> and <b>Defaults</b> help). The total is shown in the toolbar.</li>
+<li>Click <b>Clean selected</b>, read the summary and confirm.</li>
+</ol>
+<figure><picture><source srcset="images/dark-confirm.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-confirm.png" alt="Every clean asks first and shows exactly what will happen"></picture><figcaption>Every clean asks first and shows exactly what will happen</figcaption></figure>
+<h3>Risk badges</h3>
+<table>
+<tr><th>Badge</th><th>Meaning</th></tr>
+<tr><td><span class="pill safe">Safe</span></td><td>Regenerable cache or temp data. Ticked by default; allowed in Auto Clean.</td></tr>
+<tr><td><span class="pill review">Review</span></td><td>Safe to remove, but you may want to look first (logs, Recycle Bin, shader cache). Not ticked by default.</td></tr>
+<tr><td><span class="pill caution">Caution</span></td><td>Removes something you will notice (history, cookies = signed out of websites). Never ticked by default.</td></tr>
+</table>
+<p class="note">If a browser or app is running, its items are skipped and the status line asks you to close it. Files in use are always skipped.</p>
+</section>
+
+<section id="privacy">
+<h2>4. Privacy</h2>
+<figure><picture><source srcset="images/dark-privacy.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-privacy.png" alt="Privacy: browser history and cookies, recent lists and other traces"></picture><figcaption>Privacy: browser history and cookies, recent lists and other traces</figcaption></figure>
+<p>Privacy removes traces of what you did: browser history and cookies, the Recent files list, taskbar jump lists, Run dialog history,
+Explorer typed paths and search history, the clipboard and the DNS cache. It works like the Junk Cleaner: <b>Analyze</b>, review, <b>Clean selected</b>.</p>
+<ul>
+<li>History and cookie files go to the <b>Recycle Bin</b>, so you can undo the clean.</li>
+<li>Bookmarks and saved passwords are never touched.</li>
+<li>Cleaning cookies signs you out of websites. That is why cookies are marked <span class="pill caution">Caution</span>.</li>
+<li>Registry lists (Run history, typed paths, search history) are backed up to a <code>.reg</code> file first.</li>
+</ul>
+</section>
+
+<section id="startup">
+<h2>5. Startup Apps</h2>
+<figure><picture><source srcset="images/dark-startup.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-startup.png" alt="Startup Apps: switch programs that start with Windows on or off"></picture><figcaption>Startup Apps: switch programs that start with Windows on or off</figcaption></figure>
+<p>Lists the programs that start when you sign in (Run keys for you and all users, 32-bit and 64-bit, and the Startup folders), with publisher,
+location and command. Use the switch to turn an entry off or on. vCleanup uses the same method as Task Manager, so the entry is kept and can be turned on again.</p>
+<ul>
+<li>Entries whose program no longer exists are marked <b>missing</b>. Select one and click <b>Remove entry</b> to delete it
+(the Run key is exported to a <code>.reg</code> backup first; a Startup-folder shortcut goes to the Recycle Bin). Switching an entry off is enough in most cases.</li>
+<li><b>Open file location</b> shows the program file in Explorer.</li>
+<li>Every change is recorded in History &amp; Undo.</li>
+</ul>
+</section>
+
+<section id="uninstall">
+<h2>6. Uninstaller</h2>
+<figure><picture><source srcset="images/dark-uninstall.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-uninstall.png" alt="Uninstaller with the leftover scan of a removed program"></picture><figcaption>Uninstaller with the leftover scan of a removed program</figcaption></figure>
+<p>Lists every installed program with publisher, version, size, install date and scope (all users or current user). Type in the search box to filter.</p>
+<ol>
+<li>Select a program and click <b>Uninstall</b>. vCleanup runs the program's own uninstaller.</li>
+<li>When it finishes, vCleanup offers to <b>Scan leftovers</b>: folders in Program Files, AppData and ProgramData, Start menu folders and registry keys
+the program left behind.</li>
+<li>Review the list, untick anything to keep, then click <b>Remove selected leftovers</b>. Folders go to the Recycle Bin; registry keys are backed up first.</li>
+</ol>
+<p><b>Remove list entry</b> removes a broken entry from the list when its uninstaller is gone (backed up first). You can also scan leftovers for a
+program you removed earlier.</p>
+</section>
+
+<section id="large">
+<h2>7. Large Files</h2>
+<figure><picture><source srcset="images/dark-large.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-large.png" alt="Large Files: the biggest files on the chosen drives"></picture><figcaption>Large Files: the biggest files on the chosen drives</figcaption></figure>
+<ol>
+<li>Pick a drive, or click <b>Folder...</b> to scan one folder.</li>
+<li>Set <b>Min MB</b> (for example 500) and click <b>Scan</b>. Windows and program folders are skipped.</li>
+<li>Select a file and click <b>Open folder</b> to look at it in Explorer. Sort by any column.</li>
+<li>Tick the files you no longer need and click <b>Delete selected</b>. They go to the Recycle Bin.</li>
+</ol>
+</section>
+
+<section id="dups">
+<h2>8. Duplicates</h2>
+<figure><picture><source srcset="images/dark-dups.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-dups.png" alt="Duplicates grouped by content; Keep newest ticks every copy except the newest"></picture><figcaption>Duplicates grouped by content; Keep newest ticks every copy except the newest</figcaption></figure>
+<p>Finds files with identical content. Files are first matched by size, then by a full content hash, so names do not matter and different files
+are never reported as duplicates.</p>
+<ol>
+<li>Add the folders to search (<b>Add folder</b>) and set the minimum size.</li>
+<li>Click <b>Scan</b>. Results are grouped, largest saving first.</li>
+<li>Use <b>Keep newest</b> or <b>Keep oldest</b> to tick all other copies, or tick by hand.</li>
+<li>Click <b>Delete selected</b>. Files go to the Recycle Bin. vCleanup always keeps at least one copy of every group.</li>
+</ol>
+</section>
+
+<section id="registry">
+<h2>9. Registry</h2>
+<figure><picture><source srcset="images/dark-registry.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-registry.png" alt="Registry cleaner: only dead entries that point to files that no longer exist"></picture><figcaption>Registry cleaner: only dead entries that point to files that no longer exist</figcaption></figure>
+<p>Finds registry entries that point to programs or files that no longer exist: uninstall entries without an uninstaller, App Paths, shared DLLs,
+compatibility and name-cache records, and startup entries of deleted programs.</p>
+<ol><li>Click <b>Scan</b>.</li><li>Untick anything you want to keep.</li><li>Click <b>Fix selected</b> and confirm.</li></ol>
+<p><b>Backups folder</b> opens the folder with the <code>.reg</code> backups.</p>
+<p class="note">The registry cleaner is conservative on purpose: it only removes entries whose target is provably missing. Every fix is exported to a
+<code>.reg</code> backup first and can be restored from History &amp; Undo. Do not expect a speed-up from registry cleaning; it is tidying, not tuning.</p>
+</section>
+
+<section id="disk">
+<h2>10. Disk Health</h2>
+<figure><picture><source srcset="images/dark-disk.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-disk.png" alt="Disk Health: free space of every drive and SMART status of every physical disk"></picture><figcaption>Disk Health: free space of every drive and SMART status of every physical disk</figcaption></figure>
+<p>Shows the free space of every drive (red when it is almost full) and, for each physical disk, the type (SSD/HDD), bus, size, health status,
+temperature, wear (SSDs), power-on hours and read errors, as reported by Windows. If a disk reports anything other than <b>Healthy</b>, back up your data.</p>
+</section>
+
+<section id="schedule">
+<h2>11. Auto Clean</h2>
+<figure><picture><source srcset="images/dark-schedule.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-schedule.png" alt="Auto Clean: choose when, and which Safe categories"></picture><figcaption>Auto Clean: choose when, and which Safe categories</figcaption></figure>
+<p>Auto Clean cleans the <b>Safe</b> categories you choose on a schedule, without asking. Privacy items, the Recycle Bin and the registry are never
+included in Auto Clean.</p>
+<ol>
+<li>Pick <b>Daily</b> or <b>Weekly</b> (and the days), and a time.</li>
+<li>Tick the categories to clean.</li>
+<li>Click <b>Save schedule</b>. vCleanup creates the Windows Task Scheduler task <code>vCleanup Auto Clean</code>.</li>
+</ol>
+<p><b>Run now</b> runs it once, <b>Log</b> shows past runs and <b>Turn off</b> removes the task. Each run is recorded in History &amp; Undo.</p>
+</section>
+
+<section id="history">
+<h2>12. History &amp; Undo</h2>
+<figure><picture><source srcset="images/dark-history.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-history.png" alt="History &amp; Undo: every clean and change vCleanup made"></picture><figcaption>History &amp; Undo: every clean and change vCleanup made</figcaption></figure>
+<p>Every clean and change is listed with the time, what was done, the space freed and the number of items. Select an entry and click
+<b>Undo selected</b> to restore it:</p>
+<ul>
+<li>Files sent to the Recycle Bin are restored to their original place (if they are still in the Recycle Bin).</li>
+<li>Registry changes are restored from the <code>.reg</code> backup.</li>
+<li>Startup changes are switched back.</li>
+</ul>
+<p>Caches deleted permanently cannot be undone (they are rebuilt automatically). <b>Details</b> lists every file and backup of an entry.
+How long entries are kept is set in <a href="#settings">Settings</a>.</p>
+</section>
+
+<section id="settings">
+<h2>13. Settings</h2>
+<figure><picture><source srcset="images/dark-settings.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-settings.png" alt="Settings: appearance, startup and tray, shortcuts, notifications, safety, history and updates"></picture><figcaption>Settings: appearance, startup and tray, shortcuts, notifications, safety, history and updates</figcaption></figure>
+<table>
+<tr><th>Section</th><th>What you can set</th></tr>
+<tr><td>Appearance</td><td>Theme (Follow Windows, Light, Dark), accent colour, and the page vCleanup opens on.</td></tr>
+<tr><td>Startup and tray</td><td>Start vCleanup when you sign in (a Task Scheduler task, so no UAC prompt), start minimized to the tray, show the tray icon,
+minimize to the tray, keep running in the tray when the window is closed.</td></tr>
+<tr><td>Shortcuts</td><td>Create or remove the desktop and Start menu shortcuts.</td></tr>
+<tr><td>Notifications</td><td>Warn when the system drive has less free space than you choose (checked every 30 minutes while the tray icon runs).</td></tr>
+<tr><td>Cleaning and safety</td><td>Send caches to the Recycle Bin too (off by default, so space is really freed), and folders vCleanup must never touch.</td></tr>
+<tr><td>History and backups</td><td>Keep History &amp; Undo entries and <code>.reg</code> backups for 30 days to forever; clean up old entries now.</td></tr>
+<tr><td>Updates</td><td>Check for updates automatically once a day; check now.</td></tr>
+<tr><td>Data</td><td>Open the data folder, or reset all settings to defaults.</td></tr>
+</table>
+</section>
+
+<section id="tray">
+<h2>14. Tray icon</h2>
+<p>When the tray icon is on (Settings), vCleanup shows an icon in the notification area. Click it to open vCleanup. Right-click it for
+<b>Open vCleanup</b>, <b>Smart Scan</b>, <b>Junk Cleaner</b>, <b>Startup Apps</b>, <b>Disk Health</b>, <b>Settings</b> and <b>Exit</b>.
+The low disk space warning appears from the tray icon; click the message to open vCleanup.</p>
+<p>If "close to tray" is on, closing the window keeps vCleanup running. Use <b>Exit</b> in the tray menu to quit completely.</p>
+</section>
+
+<section id="about">
+<h2>15. About and updates</h2>
+<figure><picture><source srcset="images/dark-about.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-about.png" alt="About: version, developer, updates and information"></picture><figcaption>About: version, developer, updates and information</figcaption></figure>
+<p>The About page shows the version, the developer (Vairamuthu), what vCleanup can do, and the data folder. It also has links to this guide,
+What's New and the GitHub page.</p>
+<h3>Updates</h3>
+<p>vCleanup checks <a href="https://github.com/kpvairam/vCleanup/releases">GitHub Releases</a> once a day (you can turn this off). When a new version exists,
+a banner appears at the top of the window.</p>
+<figure><picture><source srcset="images/dark-update-banner.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-update-banner.png" alt="A new version is available"></picture><figcaption>A new version is available</figcaption></figure>
+<figure><picture><source srcset="images/dark-about-update.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-about-update.png" alt="Download and install the update from the About page"></picture><figcaption>Download and install the update from the About page</figcaption></figure>
+<p>Click <b>See what's new</b> or open About, then <b>Download and install</b>. vCleanup downloads the setup, checks its digital signature, size and
+SHA-256 checksum, closes, installs the update and starts again. Your settings, history and undo data are kept. If any check fails, nothing is installed.</p>
+</section>
+
+<section id="whatsnew">
+<h2>16. What's New</h2>
+<figure><picture><source srcset="images/dark-whatsnew.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-whatsnew.png" alt="What&#x27;s New: the version history inside the app"></picture><figcaption>What&#x27;s New: the version history inside the app</figcaption></figure>
+<p>What's New lists every version of vCleanup and what changed in it. The version you are running is marked <b>Installed</b>. After an update,
+vCleanup opens this page once by itself so you can see what is new. The same list is in the <a href="#versions">Version history</a> below.</p>
+</section>
+
+<section id="safety">
+<h2>17. How vCleanup keeps you safe</h2>
+<ul>
+<li><b>Preview first.</b> Nothing is removed until you have seen the list and confirmed.</li>
+<li><b>Recycle Bin for anything personal.</b> History, cookies, recent lists, large files, duplicates and leftovers go to the Recycle Bin.
+Only regenerable caches and temp files are deleted at once (you can change that in Settings).</li>
+<li><b>Registry backups.</b> Every registry change is exported to a <code>.reg</code> file first and can be undone.</li>
+<li><b>Protected folders.</b> Windows, Program Files, your profile root and drive roots are never deleted as a whole. Your own exclusions always win.</li>
+<li><b>No surprises from links.</b> Scans do not follow junctions or symbolic links, and each file is checked again just before it is removed.</li>
+<li><b>Files in use are skipped</b>, and apps that are running are detected so their data is not damaged.</li>
+<li><b>Signed updates</b> from GitHub, verified before they run.</li>
+<li><b>No telemetry.</b> vCleanup sends nothing about you or your files anywhere. The only network use is the update check.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2>18. FAQ and troubleshooting</h2>
+<dl>
+<dt>Why does vCleanup ask for administrator rights?</dt>
+<dd>To clean system locations (Windows temp, update cache, crash dumps) and to manage all users' startup entries and programs.
+Start with Windows uses a Task Scheduler task, so you are not asked at every sign-in.</dd>
+<dt>A category was skipped or shows less than expected.</dt>
+<dd>Files that are in use and files newer than the category's age limit are skipped. Close the browser or app named in the status line and analyze again.</dd>
+<dt>I cleaned something by mistake.</dt>
+<dd>Open <a href="#history">History &amp; Undo</a>, select the entry and click Undo selected. Files are restored from the Recycle Bin, registry from the backup.
+Do not empty the Recycle Bin before you have checked.</dd>
+<dt>I was signed out of websites.</dt>
+<dd>Cookies were cleaned. Sign in again; next time leave the cookie items unticked.</dd>
+<dt>The disk did not get much emptier.</dt>
+<dd>If "Send caches to the Recycle Bin too" is on, the space is freed only when you empty the Recycle Bin. Check Large Files and Duplicates for bigger savings.</dd>
+<dt>Update check fails.</dt>
+<dd>vCleanup needs internet access to github.com. Errors are written to <code>update.log</code> in the data folder. You can always download the
+latest setup from the <a href="https://github.com/kpvairam/vCleanup/releases/latest">releases page</a> and run it.</dd>
+<dt>Where are my settings and backups?</dt>
+<dd>In <code>C:\ProgramData\vCleanup</code>: <code>settings.json</code>, the <code>history</code> folder, <code>.reg</code> backups in <code>backups</code>,
+and log files. Open it from Settings or About.</dd>
+<dt>Keyboard</dt>
+<dd><kbd>F1</kbd> opens this guide at the section of the current page.</dd>
+</dl>
+</section>
+
+<section id="remove">
+<h2>19. Uninstalling vCleanup</h2>
+<p>Open Windows <b>Settings &gt; Apps &gt; Installed apps</b>, find vCleanup and choose <b>Uninstall</b>. The uninstaller also removes the
+<code>vCleanup Auto Clean</code> and <code>vCleanup Startup</code> scheduled tasks. The data folder <code>C:\ProgramData\vCleanup</code> is kept,
+so your history and registry backups remain available; delete it by hand if you no longer need them.</p>
+</section>
+
+<section id="versions">
+<h2>20. Version history</h2>
+<p>All releases are also on <a href="https://github.com/kpvairam/vCleanup/releases">GitHub</a>.</p>
+<div class="release"><h3 id="v1.0.3">Version 1.0.3 <span class="badge">this version</span><span class="date">2026-12-07</span></h3>
+<h4 class="sec-new">New</h4><ul>
+<li>What&#x27;s New page: the full version history inside the app, opened automatically after an update</li>
+<li>User Guide: complete offline guide with screenshots (F1, Help button, About page) plus a PDF copy</li>
+<li>Online User Guide and changelog on GitHub</li>
+</ul>
+<h4 class="sec-improved">Improved</h4><ul>
+<li>Wider file names in the Junk Cleaner and Privacy preview list</li>
+</ul></div>
+<div class="release"><h3 id="v1.0.2">Version 1.0.2<span class="date">2026-12-07</span></h3>
+<h4 class="sec-new">New</h4><ul>
+<li>Settings page: start with Windows (no UAC prompt at sign-in), tray icon, minimize or close to the tray</li>
+<li>Desktop and Start menu shortcut switches</li>
+<li>Accent colours (Teal, Blue, Purple, Pink, Orange, Green) and choice of start page</li>
+<li>Low disk space alert from the tray icon</li>
+<li>History retention (30 days to forever) and Reset settings</li>
+</ul>
+<h4 class="sec-fixed">Fixed</h4><ul>
+<li>Updates now come from the correct GitHub repository (kpvairam/vCleanup)</li>
+</ul></div>
+<div class="release"><h3 id="v1.0.1">Version 1.0.1<span class="date">2026-12-07</span></h3>
+<h4 class="sec-new">New</h4><ul>
+<li>About page: developer, version, features and update controls</li>
+<li>Automatic updates from GitHub Releases, signed and checksum-verified before they run</li>
+</ul>
+<h4 class="sec-fixed">Fixed</h4><ul>
+<li>The app did not open (&quot;System.Windows.Style is not a valid value for property Foreground&quot;)</li>
+<li>Developer name &quot;Vairamuthu&quot; in the file properties and installer</li>
+</ul></div>
+<div class="release"><h3 id="v1.0.0">Version 1.0.0<span class="date">2026-12-07</span></h3>
+<h4 class="sec-new">New</h4><ul>
+<li>First release</li>
+<li>Junk Cleaner: Windows temp, caches, crash dumps, Windows Update leftovers, browser caches (Chrome, Edge, Brave, Vivaldi, Arc, Firefox), developer and app caches</li>
+<li>Analyze first: every file listed before anything is removed, with Safe / Review / Caution badges</li>
+<li>Privacy cleaner: browser history and cookies, recent files, jump lists, Run and search history, clipboard, DNS cache</li>
+<li>Startup Apps manager, Uninstaller with leftover scan, Registry cleaner with .reg backups</li>
+<li>Large Files and Duplicate finder, Disk Health (SMART health, temperature, wear)</li>
+<li>Scheduled Auto Clean and History &amp; Undo</li>
+</ul></div>
+</section>
+</main></div>
+<footer>vCleanup 1.0.3 &middot; Copyright &copy; 2026 Vairamuthu &middot; vApps series &middot; <a href="https://github.com/kpvairam/vCleanup">github.com/kpvairam/vCleanup</a></footer>
+</body></html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vCleanup User Guide</title><meta name="description" content="vCleanup 1.0.3 User Guide - smart, safe PC cleaner for Windows by Vairamuthu">
+<title>vCleanup User Guide</title><meta name="description" content="vCleanup 1.0.4 User Guide - smart, safe PC cleaner for Windows by Vairamuthu">
 <link rel="icon" href="images/vCleanup_256.png"><style>
 :root{--bg:#f4f6f8;--card:#fff;--fg:#1b2430;--muted:#5d6b7a;--border:#e2e7ec;--accent:#0f9d8a;--accent-soft:#e3f5f2;--warn:#b7791f;--warn-soft:#fdf3dd;--danger:#c53030;--danger-soft:#fde8e8;--code:#eef2f5}
 @media screen and (prefers-color-scheme:dark){:root{--bg:#13181e;--card:#1b222b;--fg:#e6ebf0;--muted:#9aa7b4;--border:#2a333e;--accent:#2dd4bf;--accent-soft:#183a37;--warn:#f6c453;--warn-soft:#3a3020;--danger:#f87171;--danger-soft:#3b2224;--code:#242d38}}
@@ -40,7 +40,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:0 0 40px}
 </style></head>
 <body>
 <header><div class="in"><img src="images/vCleanup_256.png" alt=""><div>
-<h1>vCleanup User Guide</h1><p>Version 1.0.3 &middot; Smart, safe PC cleaner for Windows 10 / 11 &middot; Developed by Vairamuthu</p>
+<h1>vCleanup User Guide</h1><p>Version 1.0.4 &middot; Smart, safe PC cleaner for Windows 10 / 11 &middot; Developed by Vairamuthu</p>
 <p class="links screen-only"><a href="vCleanup-User-Guide.pdf">PDF version</a><a href="https://github.com/kpvairam/vCleanup/releases/latest">Download</a><a href="#versions">Version history</a></p>
 </div></div></header>
 <div class="wrap"><nav><b>Contents</b><a href="#start">1. Getting started</a>
@@ -89,7 +89,7 @@ controls startup apps, uninstalls programs with their leftovers, finds large and
 Every change is shown to you first, and almost everything can be undone.</p>
 <h3>Install</h3>
 <ol>
-<li>Run <code>vCleanup-Setup-1.0.3.exe</code> and accept the Windows administrator (UAC) prompt.</li>
+<li>Run <code>vCleanup-Setup-1.0.4.exe</code> and accept the Windows administrator (UAC) prompt.</li>
 <li>Choose whether you want a desktop shortcut, then click <b>Install</b>. vCleanup is installed for all users in <code>C:\Program Files\vCleanup</code>.</li>
 <li>vCleanup opens at the end of setup. Later, open it from the Start menu or the desktop shortcut.</li>
 </ol>
@@ -263,7 +263,7 @@ minimize to the tray, keep running in the tray when the window is closed.</td></
 <tr><td>Notifications</td><td>Warn when the system drive has less free space than you choose (checked every 30 minutes while the tray icon runs).</td></tr>
 <tr><td>Cleaning and safety</td><td>Send caches to the Recycle Bin too (off by default, so space is really freed), and folders vCleanup must never touch.</td></tr>
 <tr><td>History and backups</td><td>Keep History &amp; Undo entries and <code>.reg</code> backups for 30 days to forever; clean up old entries now.</td></tr>
-<tr><td>Updates</td><td>Check for updates automatically once a day; check now.</td></tr>
+<tr><td>Updates</td><td>Check for updates automatically once a day; install updates automatically without asking (silent install); check now.</td></tr>
 <tr><td>Data</td><td>Open the data folder, or reset all settings to defaults.</td></tr>
 </table>
 </section>
@@ -288,6 +288,15 @@ a banner appears at the top of the window.</p>
 <figure><picture><source srcset="images/dark-about-update.png" media="screen and (prefers-color-scheme: dark)"><img src="images/light-about-update.png" alt="Download and install the update from the About page"></picture><figcaption>Download and install the update from the About page</figcaption></figure>
 <p>Click <b>See what's new</b> or open About, then <b>Download and install</b>. vCleanup downloads the setup, checks its digital signature, size and
 SHA-256 checksum, closes, installs the update and starts again. Your settings, history and undo data are kept. If any check fails, nothing is installed.</p>
+<h3>Silent auto-install</h3>
+<p>Turn on <b>Install updates automatically, without asking</b> in <a href="#settings">Settings &gt; Updates</a> and you never have to click.
+vCleanup checks for updates while it is open or in the tray (every few hours, at most one download a day), downloads and verifies the new version in the background, then:</p>
+<ul>
+<li>if vCleanup is in the tray (window hidden), it installs at once and comes back in the tray, with a <b>vCleanup updated</b> message;</li>
+<li>if the window is open, the banner says the update is ready. It installs when you close vCleanup, or click <b>Restart now</b>;</li>
+<li>it never installs while a scan or clean is running.</li>
+</ul>
+<p class="note">vCleanup can only update itself while it is running. Turn on <b>Start vCleanup when I sign in</b> and the tray icon in Settings so updates arrive by themselves.</p>
 </section>
 
 <section id="whatsnew">
@@ -348,7 +357,15 @@ so your history and registry backups remain available; delete it by hand if you 
 <section id="versions">
 <h2>20. Version history</h2>
 <p>All releases are also on <a href="https://github.com/kpvairam/vCleanup/releases">GitHub</a>.</p>
-<div class="release"><h3 id="v1.0.3">Version 1.0.3 <span class="badge">this version</span><span class="date">2026-12-07</span></h3>
+<div class="release"><h3 id="v1.0.4">Version 1.0.4 <span class="badge">this version</span><span class="date">2026-12-07</span></h3>
+<h4 class="sec-new">New</h4><ul>
+<li>Silent auto-install (Settings &gt; Updates): updates are downloaded and verified in the background, then installed while vCleanup runs in the tray or when you close it - never during a scan or clean</li>
+<li>A &quot;vCleanup updated&quot; tray message after a background update; the update check also runs while vCleanup is in the tray</li>
+</ul>
+<h4 class="sec-improved">Improved</h4><ul>
+<li>The update setup is checked again (size and SHA-256) right before it starts</li>
+</ul></div>
+<div class="release"><h3 id="v1.0.3">Version 1.0.3<span class="date">2026-12-07</span></h3>
 <h4 class="sec-new">New</h4><ul>
 <li>What&#x27;s New page: the full version history inside the app, opened automatically after an update</li>
 <li>User Guide: complete offline guide with screenshots (F1, Help button, About page) plus a PDF copy</li>
@@ -389,5 +406,5 @@ so your history and registry backups remain available; delete it by hand if you 
 </ul></div>
 </section>
 </main></div>
-<footer>vCleanup 1.0.3 &middot; Copyright &copy; 2026 Vairamuthu &middot; vApps series &middot; <a href="https://github.com/kpvairam/vCleanup">github.com/kpvairam/vCleanup</a></footer>
+<footer>vCleanup 1.0.4 &middot; Copyright &copy; 2026 Vairamuthu &middot; vApps series &middot; <a href="https://github.com/kpvairam/vCleanup">github.com/kpvairam/vCleanup</a></footer>
 </body></html>

@@ -2,6 +2,13 @@
 
 All notable changes to vCleanup. Newest first.
 
+## 1.0.4 - 2026-12-07
+### New
+- Silent auto-install (Settings > Updates): updates are downloaded and verified in the background, then installed while vCleanup runs in the tray or when you close it - never during a scan or clean
+- A "vCleanup updated" tray message after a background update; the update check also runs while vCleanup is in the tray
+### Improved
+- The update setup is checked again (size and SHA-256) right before it starts
+
 ## 1.0.3 - 2026-12-07
 ### New
 - What's New page: the full version history inside the app, opened automatically after an update
